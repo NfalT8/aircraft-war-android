@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="24dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="24dp"
+    android:paddingBottom="4dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:lineSpacingExtra="3dp"
+        android:text="填服务端 IP 或域名，对战端口 8888、排行端口 8080 固定。\n模拟器可用 10.0.2.2，真机请填电脑或云服务器地址。"
+        android:textColor="#8FA6C7"
+        android:textSize="12sp" />
+
+    <EditText
+        android:id="@+id/etDialogHost"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_input"
+        android:hint="10.0.2.2"
+        android:imeOptions="actionDone"
+        android:inputType="text"
+        android:maxLength="64"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:singleLine="true"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#7D93B3"
+        android:textSize="15sp" />
+
+</LinearLayout>

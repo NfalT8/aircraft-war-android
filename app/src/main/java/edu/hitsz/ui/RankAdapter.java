@@ -38,6 +38,7 @@ public class RankAdapter extends BaseAdapter {
     private final LayoutInflater inflater;
     private final List<RankRecord> records = new ArrayList<>();
     private final OnDeleteClickListener deleteClickListener;
+    private boolean deleteEnabled = true;
 
     public RankAdapter(@NonNull Context context,
                        List<RankRecord> initialRecords,
@@ -60,6 +61,16 @@ public class RankAdapter extends BaseAdapter {
     public void removeAt(int position) {
         if (position >= 0 && position < records.size()) {
             records.remove(position);
+            notifyDataSetChanged();
+        }
+    }
+
+    /**
+     * 云端榜单模式下隐藏删除按钮，本地模式恢复显示。
+     */
+    public void setDeleteEnabled(boolean enabled) {
+        if (deleteEnabled != enabled) {
+            deleteEnabled = enabled;
             notifyDataSetChanged();
         }
     }
@@ -121,6 +132,7 @@ public class RankAdapter extends BaseAdapter {
             holder.tvScore.setTextColor(0xFF4DD0E1);
         }
 
+        holder.btnDelete.setVisibility(deleteEnabled ? View.VISIBLE : View.GONE);
         holder.btnDelete.setOnClickListener(v -> {
             if (deleteClickListener != null) {
                 deleteClickListener.onDeleteClick(record, position);

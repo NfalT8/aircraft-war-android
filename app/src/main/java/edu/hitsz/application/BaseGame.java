@@ -68,6 +68,8 @@ public abstract class BaseGame extends View {
 
         void onBossHpChanged(int hp, int maxHp);
 
+        void onScoreChanged(int score);
+
         void onGameOver(int score);
     }
 
@@ -187,6 +189,7 @@ public abstract class BaseGame extends View {
 
     // HUD 文本缓存，避免高帧率下每帧拼接字符串
     private int hudScoreCache = Integer.MIN_VALUE;
+    private int lastReportedScore = Integer.MIN_VALUE;
     private int hudHpCache = Integer.MIN_VALUE;
     private int hudEnergyCache = Integer.MIN_VALUE;
     private int hudTierCache = Integer.MIN_VALUE;
@@ -502,8 +505,21 @@ public abstract class BaseGame extends View {
         crashCheckAction();
         postProcessAction();
         checkResultAction();
+        reportScoreIfChanged();
         updateEnergyUi();
         updateBossHpUi();
+    }
+
+    private void reportScoreIfChanged() {
+        if (score == lastReportedScore) {
+            return;
+        }
+        lastReportedScore = score;
+        UiListener listener = uiListener;
+        if (listener != null) {
+            final int value = score;
+            post(() -> listener.onScoreChanged(value));
+        }
     }
 
     private void processUltimateRequests() {
@@ -1046,6 +1062,7 @@ public abstract class BaseGame extends View {
         lastReportedBossHp = -1;
         lastReportedBossMaxHp = -1;
         hudScoreCache = Integer.MIN_VALUE;
+        lastReportedScore = Integer.MIN_VALUE;
         hudHpCache = Integer.MIN_VALUE;
         hudEnergyCache = Integer.MIN_VALUE;
         hudTierCache = Integer.MIN_VALUE;

@@ -109,6 +109,43 @@
 
         </LinearLayout>
 
+        <!-- 本地 / 云端榜单切换 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/tabLocal"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="本 地 榜"
+                android:textAllCaps="false"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:cornerRadius="18dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/tabCloud"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="云 端 榜"
+                android:textAllCaps="false"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:cornerRadius="18dp" />
+
+        </LinearLayout>
+
         <!-- 榜单主面板 -->
         <LinearLayout
             android:layout_width="match_parent"
@@ -198,6 +235,7 @@
                     android:visibility="gone">
 
                     <TextView
+                        android:id="@+id/tvEmptyTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="暂无排行记录"
@@ -206,34 +244,28 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tvEmptyHint"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:text="完成一局游戏或点击下方添加记录"
+                        android:gravity="center"
+                        android:text="完成一局游戏后即可上榜"
                         android:textColor="#7D93B3"
                         android:textSize="13sp" />
 
                 </LinearLayout>
 
+                <ProgressBar
+                    android:id="@+id/rankLoading"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_gravity="center"
+                    android:indeterminateTint="#4DD0E1"
+                    android:visibility="gone" />
+
             </FrameLayout>
 
         </LinearLayout>
-
-        <!-- 底部添加记录按钮 -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnAddRecord"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="14dp"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:text="＋ 添加记录"
-            android:textAllCaps="false"
-            android:textColor="#00363A"
-            android:textSize="17sp"
-            android:textStyle="bold"
-            app:backgroundTint="#4DD0E1"
-            app:cornerRadius="26dp" />
 
     </LinearLayout>
 

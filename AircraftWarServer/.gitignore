@@ -1,0 +1,4 @@
+.gradle/
+build/
+ranks.db
+ranks.db-journal
