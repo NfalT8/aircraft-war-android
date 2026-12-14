@@ -623,9 +623,11 @@ public class GameActivity extends AppCompatActivity {
                 (FrameLayout.LayoutParams) bossHealthBar.getLayoutParams();
         final int baseBossTopMargin = bossParams.topMargin;
 
-        final FrameLayout.LayoutParams versusParams =
-                (FrameLayout.LayoutParams) versusHud.getLayoutParams();
-        final int baseVersusTopMargin = versusParams.topMargin;
+        final View versusHudView = versusHud != null ? versusHud : findViewById(R.id.versusHud);
+        final FrameLayout.LayoutParams versusParams = versusHudView != null
+                ? (FrameLayout.LayoutParams) versusHudView.getLayoutParams()
+                : null;
+        final int baseVersusTopMargin = versusParams != null ? versusParams.topMargin : 0;
 
         View contentView = findViewById(android.R.id.content);
         ViewCompat.setOnApplyWindowInsetsListener(contentView, (v, insets) -> {
@@ -634,8 +636,10 @@ public class GameActivity extends AppCompatActivity {
             topRightContainer.setLayoutParams(rightParams);
             bossParams.topMargin = baseBossTopMargin + cutoutTop;
             bossHealthBar.setLayoutParams(bossParams);
-            versusParams.topMargin = baseVersusTopMargin + cutoutTop;
-            versusHud.setLayoutParams(versusParams);
+            if (versusHudView != null && versusParams != null) {
+                versusParams.topMargin = baseVersusTopMargin + cutoutTop;
+                versusHudView.setLayoutParams(versusParams);
+            }
             game.setTopSafeInsetPx(cutoutTop);
             return insets;
         });
